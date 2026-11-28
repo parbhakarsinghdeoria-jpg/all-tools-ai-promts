@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>All Tools & Ai Promts</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#fff;--card:#fff;--tx:#1b1d2a;--mu:#6b7085;--bd:#e6e8f0;--soft:#f1f2f6;--pk:#e91ec7;--yl:#ffc107;--er:#dc2626;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1117;--card:#1a1d29;--tx:#eceef7;--mu:#9aa0b8;--bd:#2a2e40;--soft:#222637;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1117;--card:#1a1d29;--tx:#eceef7;--mu:#9aa0b8;--bd:#2a2e40;--soft:#222637;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:96px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:10px 14px 4px}
+.top{display:flex;align-items:center;gap:10px;max-width:760px;margin:0 auto}
+.logo{font-weight:800;font-size:.95em;line-height:1.1;background:linear-gradient(90deg,#2b6df6,#e91ec7);-webkit-background-clip:text;background-clip:text;color:transparent;max-width:92px}
+.sb{flex:1;display:flex;align-items:center;gap:6px;background:var(--soft);border-radius:22px;padding:0 12px}
+.sb input{border:0;background:none;color:var(--tx);font:inherit;padding:10px 0;width:100%;outline:0}
+.ib{background:none;border:0;font-size:1.6em;color:var(--tx);cursor:pointer;padding:2px 4px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:10px 0 6px;max-width:760px;margin:0 auto;scrollbar-width:none}
+.pill{flex:0 0 auto;border:0;border-radius:20px;padding:7px 14px;color:#fff;font:inherit;font-weight:600;font-size:.88em;cursor:pointer}
+.pill.off{opacity:.55}
+main{max-width:760px;margin:0 auto;padding:6px 14px}
+.sec{display:flex;align-items:center;margin:20px 0 12px}
+.sec h2{flex:1;margin:0;font-size:1.05em;border-left:4px solid var(--pk);padding-left:8px}
+.all{border:0;background:var(--yl);border-radius:16px;padding:6px 14px;font-weight:700;font-size:.8em;cursor:pointer;color:#222}
+.row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.pc{position:relative;flex:0 0 auto;width:140px;height:200px;border-radius:16px;overflow:hidden;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;color:#fff}
+.pc.m{width:100%;margin-bottom:10px;break-inside:avoid;height:auto}
+.em{font-size:2.6em;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
+.pt{font-size:.85em;margin-top:6px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+.lk,.sh{position:absolute;bottom:8px;background:rgba(40,40,40,.65);color:#fff;border-radius:12px;font-size:.72em;font-weight:700;padding:3px 8px}
+.lk{left:8px}.sh{right:8px;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;padding:0;font-size:.9em}
+.cols{columns:2;column-gap:10px}
+.ad{background:#16171d;border-radius:16px;height:120px;margin:16px 0;padding:10px;color:#fff;position:relative}
+.ad span{background:#e11d48;border-radius:4px;padding:2px 6px;font-size:.72em;font-weight:700;margin-right:6px}
+.ad small{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#777}
+nav{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:736px;margin:0 auto;background:var(--card);border-radius:34px;box-shadow:0 4px 18px rgba(0,0,0,.2);display:flex;justify-content:space-around;padding:6px;z-index:20}
+nav button{border:0;background:none;color:var(--mu);font:inherit;font-size:.72em;font-weight:600;padding:7px 14px;border-radius:24px;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+nav button b{font-size:1.9em;line-height:1;font-weight:400}
+nav button.on{background:var(--pk);color:#fff}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:40;display:flex}
+.dr{background:var(--card);width:min(86%,360px);overflow-y:auto;padding:calc(14px + env(safe-area-inset-top,0px)) 14px 20px;margin-right:auto}
+.md{background:var(--card);margin:auto;width:min(92%,420px);max-height:90%;overflow-y:auto;border-radius:20px;padding:14px}
+.fh{display:flex;justify-content:space-between;color:var(--mu);font-size:.75em;font-weight:700;margin:14px 0 8px}
+.fh a{color:#16a34a}
+.tg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tl{text-align:center;padding:12px 4px;cursor:pointer;font-size:.75em;font-weight:600;color:var(--tx);background:none;border:0;font-family:inherit}
+.tl i{display:block;font-style:normal;font-size:2.4em;margin-bottom:4px}
+.soc{display:flex;justify-content:space-around;background:var(--soft);border-radius:20px;padding:10px;margin:12px 0}
+.soc a{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-weight:800}
+.ft{display:flex;justify-content:space-around;color:var(--mu);font-size:.8em}
+.ft button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+.btn{border:0;border-radius:12px;padding:10px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--pk);color:#fff}
+.btn.s{background:var(--soft);color:var(--tx)}.btn.r{background:var(--er)}.btn.x{padding:5px 10px;font-size:.8em}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--soft);color:var(--tx);font:inherit;margin:4px 0 8px}
+textarea{min-height:90px}
+label{font-size:.82em;color:var(--mu)}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--soft);border-radius:10px;padding:10px;font:inherit;font-size:.92em}
+.fx{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--bd)}
+.sw input[type=checkbox]{width:auto;margin:0}
+.big{height:220px;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;margin-bottom:10px;background-size:cover;background-position:center;text-align:center}
+.mu{color:var(--mu)}.res{font-size:1.2em;font-weight:700;color:var(--pk)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#222;color:#fff;padding:9px 16px;border-radius:20px;z-index:60;font-size:.9em}
+.emp{text-align:center;color:var(--mu);padding:60px 0}
+</style>
+</head>
+<body>
+<div id="hd"></div>
+<main id="app"></main>
+<nav id="nv"></nav>
+<div id="ov"></div>
+<script>
+var G=["linear-gradient(160deg,#ff9a9e,#fad0c4)","linear-gradient(160deg,#a18cd1,#e07bbf)","linear-gradient(160deg,#38c98f,#4aa8e0)","linear-gradient(160deg,#fccb90,#d57eeb)","linear-gradient(160deg,#4facfe,#2bd4e8)","linear-gradient(160deg,#f6a043,#e8657a)","linear-gradient(160deg,#667eea,#764ba2)","linear-gradient(160deg,#2fc96f,#1fb5b0)"];
+var CATS=[["Women","#f4876a"],["Trending","#ffb300"],["Festival","#00c9a7"],["Professional","#1c8fb0"],["Birthday / Anniversary","#e91e63"],["ID Cards","#0b3b4f"],["Logo Design","#7c3aed"],["Product & Marketing","#d4145a"],["Thumbnail","#ef4444"],["Invitation Cards","#8d6e63"]];
+var PR=[["Pink Bouquet Portrait","Women","💐",6900,"Ultra realistic portrait of an Indian girl holding a pink flower bouquet, soft pink studio background, cinematic light, 85mm, 8k."],
+["Traditional Saree Look","Women","🥻",9800,"Beautiful Indian woman in a maroon silk saree with gold jewellery, golden hour, shallow depth of field, photorealistic."],
+["Viral Reel Cover","Trending","🔥",8400,"Eye-catching vertical reel cover about [topic], bold neon text, shocked face, high contrast, 9:16."],
+["Anime Couple Trend","Trending","💞",5300,"Cute anime style couple on a rooftop at sunset, soft pastel colours, dreamy lighting, detailed illustration."],
+["Chhath Puja Portrait","Festival","🪔",2400,"Indian woman in red saree holding a puja thali at a river ghat during sunset, diyas glowing, devotional mood, 8k."],
+["Diwali Greeting Poster","Festival","🎆",3100,"Elegant Diwali greeting poster with golden diyas, rangoli and fireworks, deep blue background, space for text."],
+["Corporate Suit Headshot","Professional","👔",4700,"Professional LinkedIn headshot of an Indian man in a navy suit with red tie, studio grey backdrop, sharp focus."],
+["Business Woman Portrait","Professional","💼",4500,"Confident Indian businesswoman in a grey blazer, modern office background, natural light, professional photo."],
+["Kids Birthday Poster","Birthday / Anniversary","🎂",9600,"Pastel birthday invitation for a 1 year old girl with balloons, flowers and cake, text: [Name] is turning 1."],
+["Anniversary Couple Frame","Birthday / Anniversary","💍",5200,"Romantic anniversary card with a couple silhouette, gold floral frame, soft cream background, text: Happy Anniversary."],
+["School ID Card Design","ID Cards","🪪",8700,"Modern school ID card with blue and orange theme, student photo, QR code, barcode, fields for name, class, blood group."],
+["Employee ID Card","ID Cards","🎫",3500,"Clean corporate employee ID card, circle photo frame, tricolor curve accent, name, ID no, phone, vertical layout."],
+["Beauty Brand Logo","Logo Design","👑",1100,"Luxury gold logo for a beauty & lifestyle brand named [Name], crown and leaf icon, black background, minimal."],
+["Tech Startup Logo","Logo Design","💡",1200,"Minimal gradient logo for tech startup [Name], geometric icon, white background, vector style."],
+["Food Menu Banner","Product & Marketing","🍔",2700,"Dark premium food menu poster for [Restaurant], burgers and fries, golden text, space for price list."],
+["Hoodie Mockup Ad","Product & Marketing","🧥",1900,"Streetwear hoodie product ad on a clean green backdrop, big typography HOODIE, modern layout, studio shadows."],
+["Viral Ho Gaya Thumbnail","Thumbnail","📺",8400,"YouTube thumbnail: shocked girl with phone showing analytics, text VIRAL HO GAYA, bright yellow and red, 16:9."],
+["Hard Work Thumbnail","Thumbnail","💪",3800,"Cinematic thumbnail of a silhouette in dark room, blue neon light, bold text HARD WORK ALWAYS WINS."],
+["Shubh Vivah Card","Invitation Cards","💒",2700,"Traditional Marathi wedding invitation in maroon and gold with Ganesh motif, calligraphy text Shubh Vivah."],
+["Haldi Ceremony Card","Invitation Cards","🌼",1200,"Yellow floral haldi ceremony invitation card, marigold border, elegant Hindi typography, vertical layout."]];
+var TL=[["pass","Passport Photo Maker","🪪"],["resz","Image Size Resizer","🖼️"],["resu","Resume Maker","📄"],["age","Age Calculators","🎂"],["pdfe","PDF Editor","📝"],["qr","QR Generator","▦"],["aip","AI Prompt","✨"],["pdfc","PDF Size Compressor","🗜️"],["ats","ATS Resume Maker","📑"],["bio","Biodata Maker","💍"],["conv","Image Convertor","🔄"],["crs","Online Course","🎓"],["mock","Mock Test","🧠"],["inv","Invoice Generator","🧾"]];
+function mk(){return{name:"All Tools & Ai Promts",pin:"1234",theme:"auto",ads:true,
+cats:CATS.map(function(c){return{n:c[0],c:c[1]}}),
+prompts:PR.map(function(p,i){return{id:i+1,t:p[0],c:p[1],e:p[2],l:p[3],p:p[4],img:""}}),
+tools:TL.map(function(t){return{id:t[0],n:t[1],i:t[2],on:true,url:""}}),
+soc:{yt:"",ig:"",fb:"",wa:"",tg:""},
+about:"All Tools & Ai Promts: free tools aur AI prompts ek hi app me.",contact:"Email: your@email.com",privacy:"Hum aapka personal data collect nahi karte. Tools aapke device par chalte hain.",
+saved:[],liked:[]}}
+var S,tab="home",cat="",q="",sub="",dr=false,md=0,info="",adm=false,at="prompts",eid=0,pend="";
+function load(){try{var r=localStorage.getItem("atap2");S=r?JSON.parse(r):null}catch(e){S=null}var d=mk();if(!S)S=d;for(var k in d)if(S[k]===undefined)S[k]=d[k]}
+function save(){try{localStorage.setItem("atap2",JSON.stringify(S));return true}catch(e){toast("Save nahi hua (storage full)");return false}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function $(i){return document.getElementById(i)}
+function fmt(n){return n>=1000?(n/1000).toFixed(1).replace(".0","")+"k":n}
+function toast(m){var d=document.createElement("div");d.className="toast";d.textContent=m;document.body.appendChild(d);setTimeout(function(){d.remove()},1700)}
+function copy(t){function fb(){var a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();try{document.execCommand("copy");toast("Copy ho gaya ✅")}catch(e){toast("Copy nahi hua")}a.remove()}try{navigator.clipboard.writeText(t).then(function(){toast("Copy ho gaya ✅")},fb)}catch(e){fb()}}
+function P(id){return S.prompts.filter(function(p){return p.id===id})[0]}
+function cc(n){var c=S.cats.filter(function(x){return x.n===n})[0];return c?c.c:"#888"}
+function card(p,m){var bg=p.img?"background:url('"+p.img+"') center/cover":"background:"+G[p.id%G.length];var h=m?";height:"+(180+(p.id%3)*50)+"px":"";
+return '<div class="pc'+(m?" m":"")+'" data-id="'+p.id+'" style="'+bg+h+'">'+(p.img?"":'<span class="em">'+esc(p.e)+'</span><b class="pt">'+esc(p.t)+'</b>')+'<span class="lk" data-like="'+p.id+'">'+(S.liked.indexOf(p.id)>-1?"♥":"♡")+" "+fmt(p.l)+'</span><span class="sh" data-share="'+p.id+'">⤴</span></div>'}
+function grid(l){return l.length?'<div class="cols">'+l.map(function(p){return card(p,1)}).join("")+'</div>':'<div class="emp">Kuch nahi mila 🔍</div>'}
+function ad(){return S.ads?'<div class="ad"><span>Ad</span>Advertisement<small>(Yaha aapka ad aayega)</small></div>':""}
+function head(){var pills=tab!=="x"&&!sub&&!adm?'<div class="pills">'+S.cats.map(function(c){return '<button class="pill'+(cat&&cat!==c.n?" off":"")+'" style="background:'+c.c+'" data-cat="'+esc(c.n)+'">'+esc(c.n)+'</button>'}).join("")+'</div>':"";
+$("hd").innerHTML='<div class="top">'+(sub||adm?'<button class="ib" data-back="1">←</button>':"")+'<div class="logo">'+esc(S.name)+'</div><div class="sb">🔍<input id="q" placeholder="Search" value="'+esc(q)+'"></div><button class="ib" data-dr="1">☰</button></div>'+pills}
+function nv(){var t=[["home","⌂","Home"],["disc","◎","Discover"],["trend","↗","Trending"],["saved","♡","Saved"]];
+$("nv").innerHTML=t.map(function(x){return '<button class="'+(tab===x[0]&&!sub&&!adm?"on":"")+'" data-tab="'+x[0]+'"><b>'+x[1]+'</b>'+(tab===x[0]&&!sub&&!adm?x[2]:x[2])+'</button>'}).join("")}
+function tabView(){var l;
+if(q){l=S.prompts.filter(function(p){return(p.t+p.c+p.p).toLowerCase().indexOf(q.toLowerCase())>-1});return grid(l)}
+if(tab==="home"){if(cat)return grid(S.prompts.filter(function(p){return p.c===cat}));var h="",n=0;
+S.cats.forEach(function(c){var l=S.prompts.filter(function(p){return p.c===c.n});if(!l.length)return;n++;h+='<div class="sec"><h2>'+esc(c.n)+'</h2><button class="all" data-all="'+esc(c.n)+'">See All &gt;</button></div><div class="row">'+l.map(function(p){return card(p)}).join("")+'</div>';if(n%2===0)h+=ad()});return h||'<div class="emp">Abhi koi prompt nahi</div>'}
+if(tab==="disc")return grid(S.prompts.filter(function(p){return!cat||p.c===cat}).slice().sort(function(a,b){return(a.id*7%11)-(b.id*7%11)}));
+if(tab==="trend")return grid(S.prompts.slice().sort(function(a,b){return b.l-a.l}));
+l=S.prompts.filter(function(p){return S.saved.indexOf(p.id)>-1});return l.length?grid(l):'<div class="emp">♡<br>Koi saved prompt nahi.<br>Prompt kholkar Save dabao.</div>'}
+function render(){document.documentElement.setAttribute("data-theme",S.theme==="auto"?"":S.theme);if(S.theme==="auto")document.documentElement.removeAttribute("data-theme");
+head();nv();var a=$("app");
+if(adm)a.innerHTML=admView();else if(sub)a.innerHTML=subView();else a.innerHTML=tabView();
+ovr();var qi=$("q");if(qi&&document.activeElement!==qi&&q){}}
+function ovr(){var h="";
+if(dr){var tl=S.tools.filter(function(t){return t.on}),sc=[["yt","#ff0000","▶"],["ig","#c13584","◎"],["fb","#1877f2","f"],["wa","#25d366","✆"],["tg","#229ed9","➤"]];
+h='<div class="ov" data-close="1"><div class="dr"><div class="fx"><div class="logo" style="flex:1;max-width:none">'+esc(S.name)+'</div><button class="ib" data-close="1">✕</button></div><div class="fh">FREE TOOLS<a>OPEN</a></div><div class="tg">'+tl.map(function(t){return '<button class="tl" data-tool="'+t.id+'"><i>'+esc(t.i)+'</i>'+esc(t.n)+'</button>'}).join("")+'</div><hr style="border:0;border-top:1px solid var(--bd)"><div class="fh" style="justify-content:center">Follow us on</div><div class="soc">'+sc.map(function(s){return '<a href="'+(S.soc[s[0]]?esc(S.soc[s[0]]):"#")+'" target="_blank" rel="noopener" style="background:'+s[1]+'">'+s[2]+'</a>'}).join("")+'</div><div class="ft"><button data-info="about">ⓘ<br>About</button><button data-info="contact">✉<br>Contact Us</button><button data-info="privacy">🔒<br>Privacy</button><button data-sub="set">⚙<br>Settings</button></div><button class="btn" style="width:100%;margin-top:14px" data-adm="1">🛡️ Admin Panel</button></div></div>'}
+if(md){var p=P(md);if(p){var bg=p.img?"url('"+p.img+"') center/cover":G[p.id%G.length];h='<div class="ov" data-close="1"><div class="md"><div class="big" style="background:'+bg+'">'+(p.img?"":'<span class="em" style="font-size:4em">'+esc(p.e)+'</span>')+'</div><b>'+esc(p.t)+'</b> <span class="mu">· '+esc(p.c)+'</span><pre>'+esc(p.p)+'</pre><div class="fx"><button class="btn" data-copy="'+p.id+'">📋 Copy Prompt</button><button class="btn s" data-save="'+p.id+'">'+(S.saved.indexOf(p.id)>-1?"♥ Saved":"♡ Save")+'</button><button class="btn s" data-share="'+p.id+'">⤴ Share</button><button class="btn s" data-close="1">Band</button></div></div></div>'}}
+if(info)h='<div class="ov" data-close="1"><div class="md"><h3 style="margin-top:0;text-transform:capitalize">'+info+'</h3><p>'+esc(S[info]).replace(/\n/g,"<br>")+'</p><button class="btn" data-close="1">OK</button></div></div>';
+$("ov").innerHTML=h}
+/* ---- tools & sub pages ---- */
+function subView(){var b;
+if(sub==="set")return '<div class="card"><h3 style="margin-top:0">Settings</h3><div class="sw"><span>Theme</span><select id="th" style="width:auto;margin:0"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></div><div class="sw"><span>Saved prompts</span><b>'+S.saved.length+'</b></div><div class="sw"><span>Total prompts</span><b>'+S.prompts.length+'</b></div><button class="btn r" style="margin-top:12px" data-reset="1">Sab data reset</button></div>';
+var t=S.tools.filter(function(x){return x.id===sub})[0]||{n:""},h='<div class="card"><h3 style="margin-top:0">'+t.i+" "+esc(t.n)+'</h3>';
+if(sub==="age")return h+'<label>Janm tithi</label><input type="date" id="d1"><button class="btn" data-go="age">Calculate</button><p class="res" id="o1"></p></div>';
+if(sub==="resz"||sub==="conv")return h+'<input type="file" id="f1" accept="image/*">'+(sub==="resz"?'<div class="fx"><div style="flex:1"><label>Width</label><input type="number" id="w1"></div><div style="flex:1"><label>Height</label><input type="number" id="h1"></div></div>':'<label>Format</label><select id="fm"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WEBP</option></select>')+'<button class="btn" data-go="'+sub+'">Download</button><p class="mu" id="o1"></p></div>';
+if(sub==="qr")return h+'<label>Text ya link</label><input id="qt" placeholder="https://..."><button class="btn" data-go="qr">QR Banao</button><div id="qo" style="margin-top:12px"></div></div>';
+return h+'<p class="mu">Ye tool jaldi aa raha hai. Admin Panel → Tools me iska link set kar sakte ho.</p></div>'}
+var IM=null;
+function go(k){var o=$("o1");
+if(k==="age"){var d=new Date($("d1").value);if(isNaN(d)){o.textContent="Tithi chuno";return}var n=new Date(),y=n.getFullYear()-d.getFullYear(),m=n.getMonth()-d.getMonth(),dd=n.getDate()-d.getDate();if(dd<0){m--;dd+=new Date(n.getFullYear(),n.getMonth(),0).getDate()}if(m<0){y--;m+=12}o.textContent=y+" saal, "+m+" mahine, "+dd+" din"}
+if(k==="resz"||k==="conv"){if(!IM){o.textContent="Pehle image chuno";return}var c=document.createElement("canvas");c.width=k==="resz"?(+$("w1").value||IM.width):IM.width;c.height=k==="resz"?(+$("h1").value||IM.height):IM.height;c.getContext("2d").drawImage(IM,0,0,c.width,c.height);var ty=k==="resz"?"image/jpeg":$("fm").value,a=document.createElement("a");a.href=c.toDataURL(ty,.92);a.download="image."+ty.split("/")[1].replace("jpeg","jpg");a.click()}
+if(k==="qr"){var v=$("qt").value.trim(),e=$("qo");e.innerHTML="";if(!v)return;if(window.QRCode)new QRCode(e,{text:v,width:200,height:200});else e.textContent="QR library load nahi hui"}}
+function shr(id){var p=P(id),t=p.t+"\n\n"+p.p;if(navigator.share){navigator.share({title:p.t,text:t}).catch(function(){})}else copy(t)}
+/* ---- admin ---- */
+function admView(){if(adm!==2)return '<div class="card"><h3 style="margin-top:0">🛡️ Admin Login</h3><label>PIN (default 1234)</label><input id="pin" type="password" inputmode="numeric"><button class="btn" data-lg="1">Login</button></div>';
+var T=[["prompts","Prompts"],["cats","Categories"],["tools","Tools"],["ads","Ads & Links"],["app","App"]];
+var h='<div class="fx" style="margin:6px 0"><b style="flex:1">🛡️ Admin Panel</b><button class="btn s x" data-lo="1">Logout</button></div><div class="pills" style="padding-top:0">'+T.map(function(x){return '<button class="pill" style="background:'+(at===x[0]?"var(--pk)":"#8a8fa5")+'" data-at="'+x[0]+'">'+x[1]+'</button>'}).join("")+'</div>';
+if(at==="prompts"){var e=P(eid)||{t:"",c:S.cats[0]?S.cats[0].n:"",e:"✨",l:0,p:""};
+h+='<div class="card"><b>'+(eid?"Prompt edit":"Naya prompt")+'</b><input id="ap_t" placeholder="Title" value="'+esc(e.t)+'"><select id="ap_c">'+S.cats.map(function(c){return '<option'+(c.n===e.c?" selected":"")+'>'+esc(c.n)+'</option>'}).join("")+'</select><div class="fx"><input id="ap_e" style="width:80px" placeholder="Emoji" value="'+esc(e.e)+'"><input id="ap_l" type="number" style="flex:1" placeholder="Likes" value="'+e.l+'"></div><textarea id="ap_p" placeholder="Prompt text">'+esc(e.p)+'</textarea><label>Image (optional)</label><input type="file" id="ap_f" accept="image/*"><div class="fx"><button class="btn" data-ps="1">Save</button>'+(eid?'<button class="btn s" data-pc="1">Cancel</button>':"")+'</div></div>'+S.prompts.slice().reverse().map(function(p){return '<div class="card fx"><span style="font-size:1.6em">'+esc(p.e)+'</span><div style="flex:1;min-width:120px"><b>'+esc(p.t)+'</b><br><small class="mu">'+esc(p.c)+' · ♡ '+fmt(p.l)+'</small></div><button class="btn x" data-ed="'+p.id+'">Edit</button><button class="btn x r" data-del="'+p.id+'">Delete</button></div>'}).join("")}
+if(at==="cats")h+='<div class="card"><b>Categories</b><div class="fx"><input id="nc" style="flex:1" placeholder="Nayi category"><input id="nk" type="color" value="#7c3aed" style="width:50px;padding:2px"><button class="btn" data-ac="1">Add</button></div>'+S.cats.map(function(c,i){return '<div class="sw"><span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:'+c.c+'"></span> '+esc(c.n)+'</span><button class="btn x r" data-dc="'+i+'">Delete</button></div>'}).join("")+'</div>';
+if(at==="tools")h+='<div class="card"><b>Free Tools</b>'+S.tools.map(function(t,i){return '<div class="sw" style="flex-wrap:wrap"><span>'+esc(t.i)+" "+esc(t.n)+'</span><input type="checkbox" data-tg="'+i+'"'+(t.on?" checked":"")+'><input data-tu="'+i+'" placeholder="Link (optional, https://...)" value="'+esc(t.url)+'" style="flex-basis:100%"></div>'}).join("")+'<p class="mu">Link dalne par tool ke button se wo page khulega.</p></div>';
+if(at==="ads"){var so=S.soc;h+='<div class="card"><div class="sw"><span>Advertisement boxes dikhao</span><input type="checkbox" id="adt"'+(S.ads?" checked":"")+'></div><b>Social links</b>'+[["yt","YouTube"],["ig","Instagram"],["fb","Facebook"],["wa","WhatsApp"],["tg","Telegram"]].map(function(s){return '<label>'+s[1]+'</label><input data-so="'+s[0]+'" placeholder="https://" value="'+esc(so[s[0]])+'">'}).join("")+'<button class="btn" data-sv="1">Save</button></div>'}
+if(at==="app")h+='<div class="card"><label>App ka naam</label><input id="an" value="'+esc(S.name)+'"><label>About</label><textarea id="ab">'+esc(S.about)+'</textarea><label>Contact</label><textarea id="ct">'+esc(S.contact)+'</textarea><label>Privacy</label><textarea id="pv">'+esc(S.privacy)+'</textarea><label>Naya PIN (khali = same)</label><input id="np"><button class="btn" data-sa="1">Save</button></div>';
+return h}
+function V(i){var e=$(i);return e?e.value.trim():""}
+/* ---- events ---- */
+document.addEventListener("click",function(e){var t=e.target,d,k;function c(a){return t.closest("["+a+"]")}
+if((d=c("data-like"))){var id=+d.dataset.like,i=S.liked.indexOf(id);if(i>-1){S.liked.splice(i,1);P(id).l--}else{S.liked.push(id);P(id).l++}save();render();return}
+if((d=c("data-share"))){shr(+d.dataset.share);return}
+if((d=c("data-copy"))){copy(P(+d.dataset.copy).p);return}
+if((d=c("data-save"))){var s=+d.dataset.save,j=S.saved.indexOf(s);if(j>-1)S.saved.splice(j,1);else S.saved.push(s);save();render();return}
+if(t.closest(".dr")&&!c("data-tool")&&!c("data-info")&&!c("data-sub")&&!c("data-adm")&&!t.closest("[data-close]:not(.ov)")){return}
+if(t.closest(".md")&&!t.closest("button[data-close]")){if(!c("data-id"))return}
+if((d=c("data-id"))&&!t.closest(".ov")){md=+d.dataset.id;render();return}
+if((d=c("data-close"))){dr=false;md=0;info="";render();return}
+if(c("data-dr")){dr=true;render();return}
+if((d=c("data-cat"))){cat=cat===d.dataset.cat?"":d.dataset.cat;render();return}
+if((d=c("data-all"))){cat=d.dataset.all;tab="disc";render();window.scrollTo(0,0);return}
+if((d=c("data-tab"))){tab=d.dataset.tab;sub="";adm=false;cat=tab==="home"?cat:"";q="";render();window.scrollTo(0,0);return}
+if(c("data-back")){sub="";adm=false;render();return}
+if((d=c("data-tool"))){var tl=S.tools.filter(function(x){return x.id===d.dataset.tool})[0];dr=false;if(tl.url){window.open(tl.url,"_blank","noopener")}else{sub=tl.id;IM=null}render();window.scrollTo(0,0);return}
+if((d=c("data-info"))){dr=false;info=d.dataset.info;render();return}
+if(c("data-sub")){dr=false;sub="set";render();return}
+if(c("data-adm")){dr=false;adm=adm===2?2:1;render();return}
+if((d=c("data-go"))){go(d.dataset.go);return}
+if(c("data-reset")&&confirm("Sab data reset karna hai?")){S=mk();save();render();return}
+/* admin */
+if(c("data-lg")){if(V("pin")===S.pin){adm=2;render()}else toast("Galat PIN ❌");return}
+if(c("data-lo")){adm=false;render();return}
+if((d=c("data-at"))){at=d.dataset.at;eid=0;render();return}
+if(c("data-ps")){var ti=V("ap_t"),pp=V("ap_p");if(!ti||!pp){toast("Title aur prompt bharo");return}
+var o=P(eid)||{id:Date.now()};o.t=ti;o.p=pp;o.c=V("ap_c");o.e=V("ap_e")||"✨";o.l=+V("ap_l")||0;if(pend)o.img=pend;if(o.img===undefined)o.img="";if(!eid)S.prompts.push(o);pend="";eid=0;if(save())toast("Save ho gaya ✅");render();return}
+if(c("data-pc")){eid=0;render();return}
+if((d=c("data-ed"))){eid=+d.dataset.ed;render();window.scrollTo(0,0);return}
+if((d=c("data-del"))){if(confirm("Delete karna hai?")){S.prompts=S.prompts.filter(function(x){return x.id!==+d.dataset.del});save();render()}return}
+if(c("data-ac")){var n=V("nc");if(n){S.cats.push({n:n,c:$("nk").value});save();render()}return}
+if((d=c("data-dc"))){S.cats.splice(+d.dataset.dc,1);save();render();return}
+if(c("data-sv")){S.ads=$("adt").checked;document.querySelectorAll("[data-so]").forEach(function(x){S.soc[x.dataset.so]=x.value.trim()});if(save())toast("Save ho gaya ✅");return}
+if(c("data-sa")){S.name=V("an")||"All Tools & Ai Promts";S.about=$("ab").value;S.contact=$("ct").value;S.privacy=$("pv").value;if(V("np"))S.pin=V("np");if(save())toast("Save ho gaya ✅");render()}});
+document.addEventListener("input",function(e){var t=e.target;if(t.id==="q"){q=t.value;var a=$("app");a.innerHTML=adm||sub?a.innerHTML:tabView()}
+if(t.dataset.tu!==undefined){S.tools[+t.dataset.tu].url=t.value.trim();save()}});
+document.addEventListener("change",function(e){var t=e.target;
+if(t.dataset.tg!==undefined){S.tools[+t.dataset.tg].on=t.checked;save()}
+if(t.id==="th"){S.theme=t.value;save();render()}
+if(t.id==="f1"&&t.files[0]){var i=new Image();i.onload=function(){IM=i;if($("w1")){$("w1").value=i.width;$("h1").value=i.height}$("o1").textContent="Image: "+i.width+"×"+i.height};i.src=URL.createObjectURL(t.files[0])}
+if(t.id==="ap_f"&&t.files[0]){var im=new Image();im.onload=function(){var s=Math.min(1,480/im.width),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);pend=c.toDataURL("image/jpeg",.7);toast("Image ready ✅")};im.src=URL.createObjectURL(t.files[0])}});
+load();render();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
