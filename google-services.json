@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "273824600457",
+    "project_id": "all-tools-ai-promts",
+    "storage_bucket": "all-tools-ai-promts.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:273824600457:android:31048b9cd267fb3872d158",
+        "android_client_info": {
+          "package_name": "com.alltools.aipromts"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCHkxyWUZBO3yg3oag_UAallnpPsBhmpP4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
