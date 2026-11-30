@@ -23,6 +23,82 @@ jobs:
         run: npm install
       - name: Add Android platform
         run: npx cap add android
+      - name: Add Firebase push config
+        run: |
+          if [ -f google-services.json ]; then
+            cp google-services.json android/app/google-services.json
+            echo "google-services.json added"
+          else
+            echo "WARNING: google-services.json not found, push notifications will not work"
+          fi
+      - name: Add download bridge (saves files to phone Downloads)
+        run: |
+          mkdir -p android/app/src/main/java/com/alltools/aipromts
+          cat > android/app/src/main/java/com/alltools/aipromts/MainActivity.java <<'JAVAEOF'
+          package com.alltools.aipromts;
+
+          import android.content.ContentResolver;
+          import android.content.ContentValues;
+          import android.content.Context;
+          import android.net.Uri;
+          import android.os.Build;
+          import android.os.Bundle;
+          import android.os.Environment;
+          import android.provider.MediaStore;
+          import android.util.Base64;
+          import android.webkit.JavascriptInterface;
+          import com.getcapacitor.BridgeActivity;
+          import java.io.File;
+          import java.io.FileOutputStream;
+          import java.io.OutputStream;
+
+          public class MainActivity extends BridgeActivity {
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  getBridge().getWebView().addJavascriptInterface(new DL(this), "AndroidDL");
+              }
+
+              public static class DL {
+                  private final Context ctx;
+
+                  DL(Context c) {
+                      ctx = c;
+                  }
+
+                  @JavascriptInterface
+                  public String save(String name, String mime, String b64) {
+                      try {
+                          byte[] data = Base64.decode(b64, Base64.DEFAULT);
+                          if (Build.VERSION.SDK_INT >= 29) {
+                              ContentValues v = new ContentValues();
+                              v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
+                              v.put(MediaStore.MediaColumns.MIME_TYPE, mime);
+                              v.put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS);
+                              ContentResolver r = ctx.getContentResolver();
+                              Uri u = r.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, v);
+                              if (u == null) {
+                                  return "ERR";
+                              }
+                              OutputStream o = r.openOutputStream(u);
+                              o.write(data);
+                              o.close();
+                          } else {
+                              File d = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS);
+                              d.mkdirs();
+                              FileOutputStream o = new FileOutputStream(new File(d, name));
+                              o.write(data);
+                              o.close();
+                          }
+                          return "OK";
+                      } catch (Exception e) {
+                          return "ERR";
+                      }
+                  }
+              }
+          }
+          JAVAEOF
+          sed -i 's#<uses-permission android:name="android.permission.INTERNET" />#<uses-permission android:name="android.permission.INTERNET" />\n    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />\n    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />#' android/app/src/main/AndroidManifest.xml
       - name: Sync web files
         run: npx cap sync android
       - name: Build debug APK
