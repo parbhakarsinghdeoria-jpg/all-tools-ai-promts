@@ -1,0 +1,98 @@
+name: Send Push
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: Notification title
+        required: true
+      body:
+        description: Notification message
+        required: true
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Write sender script
+        run: |
+          cat > send.js <<'SENDEOF'
+          const crypto = require('crypto');
+          const sa = JSON.parse(process.env.FCM_SERVICE_ACCOUNT || '{}');
+          const PID = process.env.PROJECT_ID || sa.project_id;
+          const TOKEN_URL = process.env.TOKEN_URL || 'https://oauth2.googleapis.com/token';
+          const FS = process.env.FS_BASE || 'https://firestore.googleapis.com/v1';
+          const FCM = process.env.FCM_BASE || 'https://fcm.googleapis.com/v1';
+          const b64 = (x) => Buffer.from(x).toString('base64url');
+
+          async function accessToken() {
+            const now = Math.floor(Date.now() / 1000);
+            const head = b64(JSON.stringify({ alg: 'RS256', typ: 'JWT' }));
+            const claim = b64(JSON.stringify({
+              iss: sa.client_email,
+              scope: 'https://www.googleapis.com/auth/firebase.messaging https://www.googleapis.com/auth/datastore',
+              aud: TOKEN_URL,
+              iat: now,
+              exp: now + 3600
+            }));
+            const sig = crypto.createSign('RSA-SHA256').update(head + '.' + claim).sign(sa.private_key, 'base64url');
+            const r = await fetch(TOKEN_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+              body: new URLSearchParams({
+                grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer',
+                assertion: head + '.' + claim + '.' + sig
+              })
+            });
+            const j = await r.json();
+            if (!r.ok) throw new Error('token error: ' + JSON.stringify(j));
+            return j.access_token;
+          }
+
+          (async () => {
+            if (!sa.client_email || !sa.private_key) throw new Error('FCM_SERVICE_ACCOUNT secret missing or invalid');
+            const at = await accessToken();
+            const H = { Authorization: 'Bearer ' + at };
+            let docs = [];
+            let pt = '';
+            do {
+              const url = FS + '/projects/' + PID + '/databases/(default)/documents/tokens?pageSize=300' + (pt ? '&pageToken=' + encodeURIComponent(pt) : '');
+              const r = await fetch(url, { headers: H });
+              const j = await r.json();
+              if (!r.ok) throw new Error('list error: ' + JSON.stringify(j));
+              docs = docs.concat(j.documents || []);
+              pt = j.nextPageToken;
+            } while (pt);
+            console.log('devices:', docs.length);
+            let ok = 0, bad = 0, del = 0;
+            for (let i = 0; i < docs.length; i += 20) {
+              await Promise.all(docs.slice(i, i + 20).map(async (d) => {
+                const t = d.fields && d.fields.t && d.fields.t.stringValue;
+                if (!t) return;
+                const r = await fetch(FCM + '/projects/' + PID + '/messages:send', {
+                  method: 'POST',
+                  headers: Object.assign({ 'Content-Type': 'application/json' }, H),
+                  body: JSON.stringify({ message: { token: t, notification: { title: process.env.TITLE || 'Update', body: process.env.BODY || '' }, android: { priority: 'HIGH' } } })
+                });
+                if (r.ok) { ok++; return; }
+                bad++;
+                const e = await r.text();
+                if (r.status === 404 || /UNREGISTERED/.test(e)) {
+                  await fetch(FS + '/' + d.name, { method: 'DELETE', headers: H });
+                  del++;
+                } else {
+                  console.log('failed', r.status, e.slice(0, 200));
+                }
+              }));
+            }
+            console.log('sent ' + ok + ', failed ' + bad + ', removed old tokens ' + del);
+            if (docs.length && !ok && bad > del) process.exit(1);
+          })().catch((e) => { console.error(e.message); process.exit(1); });
+          SENDEOF
+      - name: Send notification to all devices
+        env:
+          FCM_SERVICE_ACCOUNT: ${{ secrets.FCM_SERVICE_ACCOUNT }}
+          TITLE: ${{ github.event.inputs.title }}
+          BODY: ${{ github.event.inputs.body }}
+        run: node send.js
