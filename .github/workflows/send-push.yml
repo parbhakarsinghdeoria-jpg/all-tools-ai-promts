@@ -8,6 +8,12 @@ on:
       body:
         description: Notification message
         required: true
+      img:
+        description: Notification photo (base64, optional)
+        required: false
+        default: ''
+permissions:
+  contents: write
 jobs:
   send:
     runs-on: ubuntu-latest
@@ -15,6 +21,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Publish notification photo
+        if: ${{ github.event.inputs.img != '' }}
+        env:
+          IMG: ${{ github.event.inputs.img }}
+        run: |
+          mkdir img
+          cd img
+          echo "$IMG" | base64 -d > n${{ github.run_id }}.jpg
+          git init -q -b push-images
+          git config user.email "bot@users.noreply.github.com"
+          git config user.name "push-bot"
+          git add .
+          git commit -q -m "push photo"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" push-images
+          echo "IMAGE_URL=https://raw.githubusercontent.com/${{ github.repository }}/push-images/n${{ github.run_id }}.jpg" >> "$GITHUB_ENV"
       - name: Write sender script
         run: |
           cat > send.js <<'SENDEOF'
@@ -50,6 +71,16 @@ jobs:
             return j.access_token;
           }
 
+          function msgFor(t) {
+            const note = { title: process.env.TITLE || 'Update', body: process.env.BODY || '' };
+            const msg = { token: t, notification: note, android: { priority: 'HIGH' } };
+            if (process.env.IMAGE_URL) {
+              note.image = process.env.IMAGE_URL;
+              msg.data = { image: process.env.IMAGE_URL };
+            }
+            return msg;
+          }
+
           (async () => {
             if (!sa.client_email || !sa.private_key) throw new Error('FCM_SERVICE_ACCOUNT secret missing or invalid');
             const at = await accessToken();
@@ -73,7 +104,7 @@ jobs:
                 const r = await fetch(FCM + '/projects/' + PID + '/messages:send', {
                   method: 'POST',
                   headers: Object.assign({ 'Content-Type': 'application/json' }, H),
-                  body: JSON.stringify({ message: { token: t, notification: { title: process.env.TITLE || 'Update', body: process.env.BODY || '' }, android: { priority: 'HIGH' } } })
+                  body: JSON.stringify({ message: msgFor(t) })
                 });
                 if (r.ok) { ok++; return; }
                 bad++;
