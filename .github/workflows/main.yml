@@ -34,82 +34,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Make app icons from icon.png
+      - name: Make app icon and splash screen
         run: |
-          cat > icons.py <<'ICONEOF'
-          import glob
-          import os
-          from PIL import Image, ImageDraw, ImageFilter
-
-          RES = 'android/app/src/main/res'
-          src = Image.open('icon.png').convert('RGBA')
-          DENS = {'mdpi': 1, 'hdpi': 1.5, 'xhdpi': 2, 'xxhdpi': 3, 'xxxhdpi': 4}
-
-
-          def rim(fx, fy):
-              w, h = src.size
-              cx, cy = int(w * fx), int(h * fy)
-              px = [src.getpixel((cx + dx, cy + dy))[:3] for dx in range(-4, 5, 2) for dy in range(-4, 5, 2)]
-              return tuple(sum(p[i] for p in px) // len(px) for i in range(3))
-
-
-          def backdrop(size):
-              # smooth gradient made from the icon's own border colours (top, bottom, left, right)
-              t, b, l, r = rim(.5, .02), rim(.5, .98), rim(.02, .5), rim(.98, .5)
-              gh = Image.linear_gradient('L').rotate(90).resize((size, size))
-              gv = Image.linear_gradient('L').resize((size, size))
-              hor = Image.composite(Image.new('RGB', (size, size), r), Image.new('RGB', (size, size), l), gh)
-              ver = Image.composite(Image.new('RGB', (size, size), b), Image.new('RGB', (size, size), t), gv)
-              return Image.blend(hor, ver, .5)
-
-
-          def circle_mask(size):
-              m = Image.new('L', (size * 4, size * 4), 0)
-              ImageDraw.Draw(m).ellipse([0, 0, size * 4 - 1, size * 4 - 1], fill=255)
-              return m.resize((size, size), Image.LANCZOS)
-
-
-          # remove old launcher icons so there are no duplicate resources
-          for d in glob.glob(RES + '/mipmap-*'):
-              for f in glob.glob(d + '/ic_launcher*'):
-                  os.remove(f)
-
-          for name, k in DENS.items():
-              d = RES + '/mipmap-' + name
-              os.makedirs(d, exist_ok=True)
-              s = int(round(48 * k))
-              # normal icon (rounded square)
-              src.resize((s, s), Image.LANCZOS).save(d + '/ic_launcher.png')
-              # round icon: whole artwork on a soft circle
-              rd = backdrop(s).convert('RGBA')
-              inner = int(s * 0.80)
-              art = src.resize((inner, inner), Image.LANCZOS)
-              rd.alpha_composite(art, ((s - inner) // 2, (s - inner) // 2))
-              rd.putalpha(circle_mask(s))
-              rd.save(d + '/ic_launcher_round.png')
-              # adaptive icon layers (108dp)
-              L = int(round(108 * k))
-              fg = Image.new('RGBA', (L, L), (0, 0, 0, 0))
-              a = int(L * 0.66)
-              fg.alpha_composite(src.resize((a, a), Image.LANCZOS), ((L - a) // 2, (L - a) // 2))
-              fg.save(d + '/ic_launcher_foreground.png')
-              backdrop(L).save(d + '/ic_launcher_background.png')
-
-          xml = ('<?xml version="1.0" encoding="utf-8"?>\n'
-                 '<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">\n'
-                 '    <background android:drawable="@mipmap/ic_launcher_background"/>\n'
-                 '    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>\n'
-                 '</adaptive-icon>\n')
-          os.makedirs(RES + '/mipmap-anydpi-v26', exist_ok=True)
-          for n in ('ic_launcher.xml', 'ic_launcher_round.xml'):
-              open(RES + '/mipmap-anydpi-v26/' + n, 'w').write(xml)
-          print('icons ready')
-          ICONEOF
-          if [ -f icon.png ]; then
+          if [ -f make_assets.py ]; then
             python -m pip install -q pillow
-            python icons.py
+            python make_assets.py
           else
-            echo "WARNING: icon.png not found, default icon will be used"
+            echo "WARNING: make_assets.py not found, default icon and splash will be used"
           fi
       - name: Add download bridge (saves files to phone Downloads)
         run: |
